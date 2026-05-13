@@ -1,40 +1,47 @@
-# Traffic Sign Detection Challenge
+# 交通标志检测实验
 
-## Task
-Train an object detection model with the provided YOLO dataset and predict objects on the hidden-label test set.
+**姓名：** 马艺杰  
+**学号：** 112311170336
 
-## Classes
-Green Light, Red Light, Speed Limit 10, Speed Limit 100, Speed Limit 110, Speed Limit 120, Speed Limit 20, Speed Limit 30, Speed Limit 40, Speed Limit 50, Speed Limit 60, Speed Limit 70, Speed Limit 80, Speed Limit 90, Stop
+## 项目简介
 
-## Directory
-- `train/`: training images and labels
-- `val/`: validation images and labels
-- `test/images/`: test images only
-- `data.yaml`: Ultralytics training config
-- `sample_submission.csv`: submission schema
-- `baseline_infer.py`: example inference-to-CSV script
+本项目使用 YOLOv8 模型完成交通标志目标检测任务。
 
-## Submission
-Submit one `submission.csv` file with these columns:
-- `image_id`
-- `class_id`
-- `x_center`
-- `y_center`
-- `width`
-- `height`
-- `confidence`
+## 文件结构
 
-All coordinates must be YOLO-style normalized values in `[0, 1]`.
-
-## Metric
-Ranking metric: `mAP@0.5`
-
-## Example training
-```bash
-yolo detect train data=data.yaml model=yolov8n.pt epochs=50 imgsz=416
+```
+├── train.py          # 训练脚本
+├── predict.py        # 预测脚本
+├── data.yaml         # 数据集配置文件
+├── submission.csv    # 提交文件
+├── train/            # 训练数据集
+│   ├── images/       # 训练图像
+│   └── labels/       # 训练标签
+├── val/              # 验证数据集
+│   ├── images/       # 验证图像
+│   └── labels/       # 验证标签
+├── test/             # 测试数据集
+│   └── images/       # 测试图像
+└── 第四次实验报告模板.md  # 实验报告
 ```
 
-## Example submission generation
+## 训练结果
+
+- 训练轮数：9 epochs
+- 验证集 mAP50：0.752
+- 验证集 mAP50-95：0.637
+
+## 运行方式
+
 ```bash
-python baseline_infer.py --model runs/detect/train/weights/best.pt --test-dir test/images --output submission.csv
+# 训练
+python train.py
+
+# 预测
+python predict.py
 ```
+
+## 提交成绩
+
+- 比赛提交分数：0.655
+- 排行榜名次：第22名
